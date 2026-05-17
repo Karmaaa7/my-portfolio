@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karma Sonam Rabgay — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <div id="toast" class="toast"></div>
+
+    <nav>
+      <div class="nav-logo">Karma Sonam Rabgay</div>
+      <ul class="nav-links">
+        <li><a onclick="smoothScroll('education')">Education</a></li>
+        <li><a onclick="smoothScroll('work')">Work</a></li>
+        <li><a onclick="smoothScroll('skills')">Skills</a></li>
+        <li><a onclick="smoothScroll('contact')">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <p class="tagline">Hi, I'm Karma Sonam.</p>
+        <p>I am passionate about building intelligent systems and digital experiences — from machine learning models to autonomous AI agents and full-stack applications.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="smoothScroll('work')">View my work</button>
+          <button class="btn btn-outline" onclick="smoothScroll('contact')">Say hello</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-frame">
+          <img src="images/profile.jpg" alt="Karma Sonam Rabgay" />
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Education -->
+    <section id="education">
+      <p class="section-label">Background</p>
+      <h2 class="section-title">Education</h2>
+      <div class="education-list">
+
+        <div class="education-item">
+          <div class="education-year">2020 — 2024</div>
+          <div class="education-body">
+            <div class="education-degree">BSc Computer Science & Engineering</div>
+            <div class="education-school">North South University</div>
+            <div class="education-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Dhaka, Bangladesh</div>
+          </div>
+        </div>
+
+        <div class="education-item">
+          <div class="education-year">— 2020</div>
+          <div class="education-body">
+            <div class="education-degree">High School</div>
+            <div class="education-school">Yangchenphug Higher Secondary School</div>
+            <div class="education-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Thimphu, Bhutan</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+    
+    <section id="work">
+      <p class="section-label">Selected work</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card" onclick="showToast('Opening Machine Learning project...')">
+          <div class="card-thumb c1">ML</div>
+          <div class="card-body">
+            <span class="card-tag">Machine Learning</span>
+            <div class="card-title">Machine Learning</div>
+            <p class="card-desc">Built and trained predictive models using Python and scikit-learn to solve real-world classification and regression problems.</p>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="showToast('Opening RAG Chatbot project...')">
+          <div class="card-thumb c2">RAG</div>
+          <div class="card-body">
+            <span class="card-tag">AI / NLP</span>
+            <div class="card-title">RAG Chatbot</div>
+            <p class="card-desc">Developed a retrieval-augmented generation chatbot that answers questions from custom documents using embeddings and an LLM.</p>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="showToast('Opening AI Agents project...')">
+          <div class="card-thumb c3">Agent</div>
+          <div class="card-body">
+            <span class="card-tag">AI Agents</span>
+            <div class="card-title">AI Agents</div>
+            <p class="card-desc">Designed autonomous AI agents capable of planning, tool use, and multi-step reasoning to complete complex tasks end-to-end.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="skills-section" id="skills">
+      <div class="skills-inner">
+        <p class="section-label">What I bring</p>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+
+          <div class="skill-group">
+            <h4>AI / ML</h4>
+            <div class="skill-item"><div class="skill-dot"></div><span>Machine Learning</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>RAG pipelines</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>AI Agents</span></div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Languages</h4>
+            <div class="skill-item"><div class="skill-dot"></div><span>Python</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>JavaScript</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>HTML / CSS</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>SQL</span></div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Frameworks</h4>
+            <div class="skill-item"><div class="skill-dot"></div><span>LangChain</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>scikit-learn</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>PyTorch</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>FastAPI</span></div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Tools</h4>
+            <div class="skill-item"><div class="skill-dot"></div><span>Git / GitHub</span></div>
+            <div class="skill-item"><div class="skill-dot"></div><span>Hugging Face</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <section id="contact">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-links">
+
+        <a class="contact-link" href="mailto:karmasonam070@gmail.com">
+          <div class="contact-link-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">karmasonam070@gmail.com</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://github.com/Karmaaa7" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon"><i class="ti ti-brand-github" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/Karmaaa7</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://www.upwork.com/freelancers/~017d9e2afd70592ec8?mp_source=share" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-link-label">Upwork</div>
+            <div class="contact-link-value">upwork.com/freelancers/karmasonam</div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-name">Karma Sonam Rabgay</div>
+      <div class="footer-copy">© 2026 — built with intention</div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+  </body>
+</html>
