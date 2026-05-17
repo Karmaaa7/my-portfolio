@@ -564,3 +564,55 @@ footer {
   align-items: center;
   gap: 0.3rem;
 }
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Stack the hero section */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 2rem;
+    gap: 2rem;
+  }
+  
+  /* Center the hero buttons and picture */
+  .btn-row, .hero-visual {
+    justify-content: center;
+  }
+
+  .btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+  box-shadow: 0 0 15px rgba(102, 252, 241, 0.4); /* Adds the neon glow */
+  }
+
+  /* Stack project cards */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Adjust skills grid to 2 columns on tablets, 1 on phones */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Adjust navigation for smaller screens */
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+}
