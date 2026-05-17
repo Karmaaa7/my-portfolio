@@ -3,11 +3,12 @@
    ============================================ */
 
 :root {
-  --ink:    #1a1814;
-  --ink2:   #4a4740;
-  --paper:  #f7f4ef;
-  --accent: #c8553d;
-  --line:   rgba(26, 24, 20, 0.12);
+  /* Swapped to a Space Theme */
+  --ink:    #f7f4ef;     /* Light text for dark background */
+  --ink2:   #b0b0b0;     /* Muted gray text */
+  --paper:  #050508;     /* Deep space black */
+  --accent: #66fcf1;     /* Sci-fi cyan/blue accent */
+  --line:   rgba(255, 255, 255, 0.15); /* Semi-transparent white lines */
 
   --serif: 'Playfair Display', Georgia, serif;
   --sans:  'DM Sans', sans-serif;
@@ -26,6 +27,15 @@ body {
   line-height: 1.6;
 }
 
+#space-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; 
+  pointer-events: none; /* Allows clicks to pass through to your buttons */
+}
 
 /* ============================================
    NAVIGATION
@@ -39,8 +49,8 @@ nav {
   border-bottom: 0.5px solid var(--line);
   position: sticky;
   top: 0;
-  background: rgba(247, 244, 239, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(5, 5, 8, 0.7); /* Dark transparent */
+  backdrop-filter: blur(12px);
   z-index: 100;
 }
 
@@ -136,47 +146,35 @@ nav {
 .avatar-frame {
   width: 260px;
   height: 320px;
-  background: #e0d9cf;
+  background: rgba(255, 255, 255, 0.03); /* Glass effect instead of beige */
+  backdrop-filter: blur(5px);
   border-radius: 4px;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); /* Deep shadow */
+  transition: all 0.3s ease;
 }
 
-/* Remove this block once you add a real photo */
-.avatar-initials {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--serif);
-  font-size: 5rem;
-  font-style: italic;
-  color: #a89e90;
-  user-select: none;
+/* Add a cool sci-fi hover effect to the picture */
+.avatar-frame:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px rgba(102, 252, 241, 0.2); /* Cyan glow */
+  transform: translateY(-5px);
 }
 
-.avatar-label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(26, 24, 20, 0.7);
-  color: #f7f4ef;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.5rem 0.8rem;
-  text-align: center;
-}
-
-/* When you add a real photo, make it fill the frame */
+/* Ensure the image fills the frame properly */
 .avatar-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 0.9; /* Slightly fades the image to match the dark theme */
+  transition: opacity 0.3s ease;
+}
+
+.avatar-frame:hover img {
+  opacity: 1; /* Brightens up on hover */
 }
 
 
@@ -268,14 +266,16 @@ section {
   border: 0.5px solid var(--line);
   border-radius: 3px;
   overflow: hidden;
-  background: white;
+  background: rgba(255, 255, 255, 0.03); /* Glass effect */
+  backdrop-filter: blur(5px);
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .project-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(102, 252, 241, 0.15); /* Accent glow */
 }
 
 .card-thumb {
@@ -329,8 +329,10 @@ section {
    ============================================ */
 
 .skills-section {
-  background: var(--ink);
-  color: var(--paper);
+  background: rgba(255, 255, 255, 0.02); /* Subtle glass background */
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink); /* <-- FIX: Swapped to light text */
   padding: 4rem 2.5rem;
 }
 
@@ -340,11 +342,11 @@ section {
 }
 
 .skills-section .section-label {
-  color: #c8a882;
+  color: var(--accent); /* <-- FIX: Uses your new cyan accent color */
 }
 
 .skills-section .section-title {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .skills-grid {
@@ -357,10 +359,10 @@ section {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #c8a882;
+  color: var(--ink2); /* <-- FIX: Uses your muted gray */
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 0.5px solid rgba(247, 244, 239, 0.15);
+  border-bottom: 0.5px solid var(--line);
 }
 
 .skill-item {
@@ -380,7 +382,7 @@ section {
 
 .skill-item span {
   font-size: 0.88rem;
-  color: rgba(247, 244, 239, 0.82);
+  color: var(--ink); /* <-- FIX: Ensures the skill names are visible */
 }
 
 
@@ -402,7 +404,7 @@ section {
   padding: 0.85rem 1rem;
   border: 0.5px solid var(--line);
   border-radius: 3px;
-  background: white;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--ink2);
   text-decoration: none;
   transition: all 0.2s;
@@ -412,7 +414,7 @@ section {
 .contact-link:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: #fff8f6;
+  background: rgba(102, 252, 241, 0.05); /* Slight accent background on hover */
 }
 
 .contact-link-icon {
